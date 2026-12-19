@@ -62,8 +62,10 @@ export const BaseThemeProvider = ({ children }: BaseThemeProviderProps) => {
             ? 'dark'
             : 'light'
         }
+        // Crowned: Twenty's default blue falls back to the neutral brand palette
         accentColor={
           isWorkspaceAccentColor(persistedWorkspaceAccentColor) &&
+          persistedWorkspaceAccentColor !== 'blue' &&
           !salesfarceIsActive
             ? persistedWorkspaceAccentColor
             : undefined
