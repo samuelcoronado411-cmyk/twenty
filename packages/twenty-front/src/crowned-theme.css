@@ -1,0 +1,90 @@
+/* Crowned CRM brand: Twenty's blue accent swapped for Apple-like neutrals.
+   Unlayered, so it wins over the generated tokens in @layer twenty-ui. */
+
+.light {
+  --t-font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI',
+    Roboto, sans-serif;
+  --t-accent-primary: #e3e3e6;
+  --t-accent-secondary: #e3e3e6;
+  --t-accent-tertiary: #f2f2f4;
+  --t-accent-quaternary: #f8f8f9;
+  --t-accent-accent3570: #a1a1a6;
+  --t-accent-accent4060: #a1a1a6;
+  --t-accent-accent1: #fdfdfd;
+  --t-accent-accent2: #f8f8f9;
+  --t-accent-accent3: #f2f2f4;
+  --t-accent-accent4: #ebebed;
+  --t-accent-accent5: #e3e3e6;
+  --t-accent-accent6: #d8d8dc;
+  --t-accent-accent7: #c7c7cc;
+  --t-accent-accent8: #a1a1a6;
+  --t-accent-accent9: #1d1d1f;
+  --t-accent-accent10: #000000;
+  --t-accent-accent11: #3a3a3c;
+  --t-accent-accent12: #1d1d1f;
+  --t-accent-transparent: rgba(0, 0, 0, 0.06);
+  --t-background-transparent-blue: rgba(0, 0, 0, 0.06);
+  --t-border-color-blue: #c7c7cc;
+  --t-font-color-on-accent: #ffffff;
+}
+
+.dark {
+  --t-font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI',
+    Roboto, sans-serif;
+  --t-accent-primary: #2c2c2e;
+  --t-accent-secondary: #2c2c2e;
+  --t-accent-tertiary: #1f1f21;
+  --t-accent-quaternary: #161617;
+  --t-accent-accent3570: #636366;
+  --t-accent-accent4060: #636366;
+  --t-accent-accent1: #111112;
+  --t-accent-accent2: #161617;
+  --t-accent-accent3: #1f1f21;
+  --t-accent-accent4: #262628;
+  --t-accent-accent5: #2c2c2e;
+  --t-accent-accent6: #333336;
+  --t-accent-accent7: #3a3a3c;
+  --t-accent-accent8: #636366;
+  --t-accent-accent9: #f5f5f7;
+  --t-accent-accent10: #d1d1d6;
+  --t-accent-accent11: #e5e5ea;
+  --t-accent-accent12: #f5f5f7;
+  --t-accent-transparent: rgba(255, 255, 255, 0.12);
+  --t-background-transparent-blue: rgba(255, 255, 255, 0.12);
+  --t-border-color-blue: #48484a;
+  --t-font-color-on-accent: #000000;
+}
+
+body {
+  font-family: var(--t-font-family);
+  letter-spacing: -0.011em;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--t-accent-transparent);
+}
+
+@keyframes crowned-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#root {
+  animation: crowned-fade-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root {
+    animation: none;
+  }
+}
