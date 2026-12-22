@@ -14,7 +14,7 @@ Coste: 0 €. Oracle pide una tarjeta solo para verificar la cuenta.
 6. Conéctate a la instancia por SSH y ejecuta:
 
 ```bash
-git clone https://TU_TOKEN_GITHUB@github.com/samuelcoronado411-cmyk/twenty.git
+git clone https://github.com/samuelcoronado411-cmyk/twenty.git   # usuario: samuelcoronado411-cmyk, contraseña: el token
 sudo bash twenty/packages/twenty-docker/crowned/install.sh
 ```
 
@@ -59,7 +59,7 @@ Crea esto (se puede correr varias veces sin duplicar nada):
 | Pagos (cash collected) | Monto, Fecha de pago, Método, Estado, Cliente, Venta |
 | Oportunidades (pipeline) | Etapas: Nuevo lead, Llamada agendada, Llamada hecha, Oferta enviada, Ganado, Perdido |
 
-## 5. Conectar el dashboard de tracking
+## Conectar el dashboard de tracking
 
 El dashboard lee el CRM con una API key (créala igual que arriba, mejor con un rol de solo lectura).
 
