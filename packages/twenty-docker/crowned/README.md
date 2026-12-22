@@ -4,10 +4,10 @@ Crowned CRM es este fork de [Twenty](https://github.com/twentyhq/twenty) con la 
 
 ## Opción gratis (recomendada): Oracle Cloud Always Free + DuckDNS
 
-Coste: 0 €. Oracle pide una tarjeta solo para verificar la cuenta.
+Coste: 0 €. Oracle pide una tarjeta solo para verificar la cuenta. Deja la cuenta en "Always Free" (no la pases a Pay As You Go) para que nunca pueda cobrarte.
 
 1. Crea una cuenta en Oracle Cloud (Always Free).
-2. Crea una instancia: imagen **Ubuntu 24.04**, forma **VM.Standard.A1.Flex** con **4 OCPU y 24 GB** de RAM (entra en lo gratis). Guarda la clave SSH que te da.
+2. Crea una instancia: imagen **Ubuntu 24.04**, forma **VM.Standard.A1.Flex** con **2 OCPU y 12 GB** de RAM y disco de arranque de **100 GB**. Es el máximo gratis desde junio de 2026; no pongas más o te cobran. Guarda la clave SSH que te da.
 3. En la red de la instancia (Subnet > Security List) añade reglas de entrada TCP para los puertos **80** y **443** desde `0.0.0.0/0`.
 4. En [duckdns.org](https://www.duckdns.org) entra con Google y crea un subdominio, por ejemplo `micrm.duckdns.org`. Copia tu token (no lo compartas).
 5. En GitHub crea un token de solo lectura para este repo (Settings > Developer settings > Fine-grained tokens > Contents: Read).
@@ -18,7 +18,7 @@ git clone https://github.com/samuelcoronado411-cmyk/twenty.git   # usuario: samu
 sudo bash twenty/packages/twenty-docker/crowned/install.sh
 ```
 
-El instalador te pide el dominio y el token de DuckDNS, instala Docker, construye el CRM en el propio servidor (30 a 60 minutos), lo arranca con HTTPS y deja DuckDNS actualizándose solo.
+El instalador te pide el dominio y el token de DuckDNS, instala Docker, construye el CRM en el propio servidor (1 a 2 horas), lo arranca con HTTPS y deja DuckDNS actualizándose solo.
 
 ## Opción con VPS de pago
 

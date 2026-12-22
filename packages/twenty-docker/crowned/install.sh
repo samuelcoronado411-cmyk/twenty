@@ -20,9 +20,9 @@ read -rsp "Token de DuckDNS (déjalo vacío si no usas DuckDNS): " DUCKDNS_TOKEN
 echo
 
 TOTAL_MEMORY_GB=$(awk '/MemTotal/ {print int($2 / 1024 / 1024)}' /proc/meminfo)
-if [ "$TOTAL_MEMORY_GB" -lt 11 ]; then
+if [ "$TOTAL_MEMORY_GB" -lt 16 ]; then
   # The front-end build alone asks Node for 8 GB of heap
-  echo "Aviso: el servidor tiene ${TOTAL_MEMORY_GB} GB de RAM; para construir hacen falta unos 12 GB. Añadiendo swap."
+  echo "Aviso: el servidor tiene ${TOTAL_MEMORY_GB} GB de RAM; añadiendo 12 GB de swap para poder construir."
   if ! swapon --show | grep -q /swapfile; then
     fallocate -l 12G /swapfile
     chmod 600 /swapfile
@@ -55,9 +55,10 @@ if [ -n "$DUCKDNS_TOKEN" ]; then
   chmod 600 /etc/cron.d/duckdns
 fi
 
-echo "== 4/5 Construyendo la imagen (30-60 min la primera vez) =="
+echo "== 4/5 Construyendo la imagen (1 a 2 horas la primera vez) =="
 if [ "${CROWNED_SKIP_BUILD:-}" != "1" ]; then
   docker build --target twenty -f "$REPO_DIR/packages/twenty-docker/twenty/Dockerfile" -t "$IMAGE:local" "$REPO_DIR"
+  docker builder prune -f >/dev/null
 fi
 
 echo "== 5/5 Arrancando =="
