@@ -1,8 +1,7 @@
 name: Crowned CRM image
 
+# Manual only: the free path builds the image on the server (see install.sh)
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
